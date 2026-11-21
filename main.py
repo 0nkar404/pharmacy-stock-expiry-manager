@@ -32,3 +32,23 @@ def sign_up():
     except sqlite3.IntegrityError:
         print("Username already taken.")
     conn.close()
+
+def login():
+    username = input("Username: ")
+    password = input("Password: ")
+
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute(
+        "SELECT * FROM users WHERE username = ? AND password = ?",
+        (username, hash_password(password))
+    )
+    user = cur.fetchone()
+    conn.close()
+
+    if user:
+        print("Login successful! Welcome,", username)
+        return True
+    else:
+        print("Wrong username or password.")
+        return False
