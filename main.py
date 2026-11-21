@@ -4,7 +4,31 @@
 # print("Database connected!")
 # conn.close()
 
-from database import create_tables
+# from database import create_tables
 
-create_tables()
-print("Tables created!")
+# create_tables()
+# print("Tables created!")
+
+import hashlib
+import sqlite3
+from database import get_connection, create_tables
+
+def hash_password(password):
+    return hashlib.sha256(password.encode()).hexdigest()
+
+def sign_up():
+    username = input("Choose a username: ")
+    password = input("Choose a password: ")
+
+    conn = get_connection()
+    cur = conn.cursor()
+    try:
+        cur.execute(
+            "INSERT INTO users (username, password) VALUES (?, ?)",
+            (username, hash_password(password))
+        )
+        conn.commit()
+        print("Sign up successful! Now log in.")
+    except sqlite3.IntegrityError:
+        print("Username already taken.")
+    conn.close()
