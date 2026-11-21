@@ -25,3 +25,17 @@ def create_tables():
             expiry_date TEXT NOT NULL
         )
     """)
+
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS sales (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            medicine_id INTEGER NOT NULL,
+            quantity INTEGER NOT NULL,
+            total REAL NOT NULL,
+            sale_date TEXT NOT NULL,
+            FOREIGN KEY (medicine_id) REFERENCES medicines(id)
+        )
+    """)
+
+    conn.commit()
+    conn.close()
