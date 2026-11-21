@@ -52,3 +52,23 @@ def login():
     else:
         print("Wrong username or password.")
         return False
+
+def main():
+    create_tables()
+    while True:
+        print("\n1. Sign Up")
+        print("2. Login")
+        print("3. Exit")
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+            sign_up()
+        elif choice == "2":
+            if login():
+                print("(Medicine menu will come in the next step)")
+        elif choice == "3":
+            break
+        else:
+            print("Invalid choice.")
+
+main()
