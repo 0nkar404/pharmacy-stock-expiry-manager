@@ -14,4 +14,14 @@ def create_tables():
             username TEXT UNIQUE NOT NULL,
             password TEXT NOT NULL
         )
+    """) 
+
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS medicines (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            price REAL NOT NULL,
+            quantity INTEGER NOT NULL,
+            expiry_date TEXT NOT NULL
+        )
     """)
