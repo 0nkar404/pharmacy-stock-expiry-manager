@@ -11,3 +11,10 @@ Built using Python, OOP concepts, SQLite and SQL.
 - Update and delete medicines (coming soon)
 - Sell medicines with automatic stock reduction (coming soon)
 - Expiry and low-stock alerts (coming soon)
+
+## Tech Used
+
+- Python 3
+- SQLite (`sqlite3` module)
+- SQL
+- Git and GitHub
