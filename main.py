@@ -55,6 +55,8 @@ def login():
 
 from datetime import datetime
 
+
+#ADD Medicine Function 
 def add_medicine():
     name = input("Medicine name: ")
 
@@ -82,6 +84,44 @@ def add_medicine():
     conn.close()
     print("Medicine added!")
 
+#View Medicines :
+
+def view_medicines():
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("SELECT id, name, price, quantity, expiry_date FROM medicines")
+    rows = cur.fetchall()
+    conn.close()
+
+    if not rows:
+        print("No medicines found.")
+        return
+
+    print("\nID | Name | Price | Qty | Expiry")
+    for row in rows:
+        print(row[0], "|", row[1], "|", row[2], "|", row[3], "|", row[4])
+
+# Medicine menu chart
+
+def medicine_menu():
+    while True:
+        print("\n--- Medicine Menu ---")
+        print("1. Add Medicine")
+        print("2. View Medicines")
+        print("3. Logout")
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+            add_medicine()
+        elif choice == "2":
+            view_medicines()
+        elif choice == "3":
+            print("Logged out.")
+            break
+        else:
+            print("Invalid choice.")
+
+# Menu Chart
 def main():
     create_tables()
     while True:
