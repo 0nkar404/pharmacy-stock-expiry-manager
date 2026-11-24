@@ -134,7 +134,7 @@ def main():
             sign_up()
         elif choice == "2":
             if login():
-                print("(| Medicine menu will come in the next step |)")
+                medicine_menu()
         elif choice == "3":
             break
         else:
