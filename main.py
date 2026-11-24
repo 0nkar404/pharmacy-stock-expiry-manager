@@ -53,6 +53,35 @@ def login():
         print("Wrong username or password.")
         return False
 
+from datetime import datetime
+
+def add_medicine():
+    name = input("Medicine name: ")
+
+    try:
+        price = float(input("Price: "))
+        quantity = int(input("Quantity: "))
+    except ValueError:
+        print("Price and quantity must be numbers.")
+        return
+
+    expiry = input("Expiry date (YYYY-MM-DD): ")
+    try:
+        datetime.strptime(expiry, "%Y-%m-%d")
+    except ValueError:
+        print("Wrong date format. Use YYYY-MM-DD, like 2027-05-30.")
+        return
+
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute(
+        "INSERT INTO medicines (name, price, quantity, expiry_date) VALUES (?, ?, ?, ?)",
+        (name, price, quantity, expiry)
+    )
+    conn.commit()
+    conn.close()
+    print("Medicine added!")
+
 def main():
     create_tables()
     while True:
