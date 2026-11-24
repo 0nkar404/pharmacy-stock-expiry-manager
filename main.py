@@ -87,6 +87,7 @@ def add_medicine():
 #View Medicines :
 
 def view_medicines():
+    
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("SELECT id, name, price, quantity, expiry_date FROM medicines")
@@ -98,8 +99,11 @@ def view_medicines():
         return
 
     print("\nID | Name | Price | Qty | Expiry")
+    
     for row in rows:
-        print(row[0], "|", row[1], "|", row[2], "|", row[3], "|", row[4])
+        
+        
+        print(row[0], " |", row[1], "|", row[2], "  |", row[3], " |", row[4])
 
 # Medicine menu chart
 
@@ -138,6 +142,6 @@ def main():
         elif choice == "3":
             break
         else:
-            print("Invalid choice.")
+            print("Invalid choice !")
 
 main()
