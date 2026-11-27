@@ -105,6 +105,56 @@ def view_medicines():
         
         print(row[0], " |", row[1], "|", row[2], "  |", row[3], " |", row[4])
 
+def update_medicine():
+    try:
+        medicine_id = int(input("Enter medicine ID to update: "))
+    except ValueError:
+        print("Medicine ID must be a number.")
+        return
+
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("SELECT id, name, price, quantity, expiry_date FROM medicines WHERE id = ?",
+                (medicine_id,))
+    medicine = cur.fetchone()
+
+    if not medicine:
+        print(f"No medicine found with ID {medicine_id}.")
+        conn.close()
+        return
+
+    print(f"Current record: {medicine}")
+    name = input("Enter new medicine name: ")
+
+    try:
+        price = float(input("Enter new price: "))
+        quantity = int(input("Enter new quantity: "))
+        if price < 0 or quantity < 0:
+            print("Price and quantity cannot be negative.")
+            conn.close()
+            return
+    except ValueError:
+        print("Price must be a number and quantity must be a whole number.")
+        conn.close()
+        return
+
+    expiry = input("Enter new expiry date (YYYY-MM-DD): ")
+    try:
+        datetime.strptime(expiry, "%Y-%m-%d")
+    except ValueError:
+        print("Wrong date format. Use YYYY-MM-DD.")
+        conn.close()
+        return
+
+    cur.execute(
+        "UPDATE medicines SET name = ?, price = ?, quantity = ?, expiry_date = ? "
+        "WHERE id = ?",
+        (name, price, quantity, expiry, medicine_id)
+    )
+    conn.commit()
+    conn.close()
+    print("Medicine updated successfully!")
+
 # Medicine menu chart
 
 def medicine_menu():
