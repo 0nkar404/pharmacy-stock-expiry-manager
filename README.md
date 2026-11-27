@@ -79,7 +79,7 @@ The application uses SQLite with three tables:
 
 User passwords are hashed using SHA-256 before being stored in the database.
 
-**Note:** SHA-256 is used for demonstration purposes. Production applications should use a dedicated password-hashing algorithm such as Argon2id or bcrypt.
+**Note:** SHA-256 is used for demonstration purposes. Production applications should use a dedicated password-hashing algorithm such as **Argon2id or bcrypt**.
 
 ## Future Improvements
 
