@@ -170,6 +170,8 @@ def medicine_menu():
         elif choice == "2":
             view_medicines()
         elif choice == "3":
+            update_medicine
+        elif choice == "4":
             print("Logged out.")
             break
         else:
