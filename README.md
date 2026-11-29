@@ -58,7 +58,7 @@ The application uses SQLite with three tables:
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_REPOSITORY_URL
+   git clone https://github.com/0nkar404/student-management-system
    ```
 
 2. Navigate to the project directory:
