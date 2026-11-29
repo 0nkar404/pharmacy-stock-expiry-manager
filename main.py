@@ -11,6 +11,7 @@
 
 import hashlib
 import sqlite3
+from datetime import datetime
 from database import get_connection, create_tables
 
 def hash_password(password):
@@ -47,14 +48,44 @@ def login():
     conn.close()
 
     if user:
-        print("Login successful! Welcome,", username)
+        current_user = User(username)
+        current_user.greet()
         return True
     else:
         print("Wrong username or password.")
         return False
 
-from datetime import datetime
+class Medicine:
+    def __init__(self, id, name, price, quantity, expiry_date):
+        self.id = id
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+        self.expiry_date = expiry_date
 
+    def is_expired(self):
+        expiry = datetime.strptime(self.expiry_date, "%Y-%m-%d")
+        return expiry < datetime.now()
+
+    def __str__(self):
+        status = " (EXPIRED)" if self.is_expired() else ""
+        return f"{self.id} | {self.name} | {self.price} | {self.quantity} | {self.expiry_date}{status}"
+
+class User:
+    def __init__(self, username):
+        self.username = username
+
+    def greet(self):
+        hour = datetime.now().hour
+
+        if hour < 12:
+            greeting = "Good morning"
+        elif hour < 18:
+            greeting = "Good afternoon"
+        else:
+            greeting = "Good evening"
+
+        print(f"{greeting}, {self.username}!")
 
 #ADD Medicine Function 
 def add_medicine():
@@ -101,9 +132,8 @@ def view_medicines():
     print("\nID | Name | Price | Qty | Expiry")
     
     for row in rows:
-        
-        
-        print(row[0], " |", row[1], "|", row[2], "  |", row[3], " |", row[4])
+        medicine = Medicine(*row)
+        print(medicine)
 
 def update_medicine():
     try:
