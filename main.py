@@ -162,7 +162,8 @@ def medicine_menu():
         print("\n--- Medicine Menu ---")
         print("1. Add Medicine")
         print("2. View Medicines")
-        print("3. Logout")
+        print("3. Update Medicine")
+        print("4. Logout")
         choice = input("Enter choice: ")
 
         if choice == "1":
@@ -170,7 +171,7 @@ def medicine_menu():
         elif choice == "2":
             view_medicines()
         elif choice == "3":
-            update_medicine
+            update_medicine()
         elif choice == "4":
             print("Logged out.")
             break
