@@ -69,7 +69,7 @@ class Medicine:
 
     def __str__(self):
         status = " (EXPIRED)" if self.is_expired() else ""
-        return f"{self.id} | {self.name} | {self.price} | {self.quantity} | {self.expiry_date}{status}"
+        return f"{self.id}  | {self.name} | {self.price} | {self.quantity} | {self.expiry_date}{status}"
 
 class User:
     def __init__(self, username):
@@ -86,6 +86,28 @@ class User:
             greeting = "Good evening"
 
         print(f"{greeting}, {self.username}!")
+
+class MedicineManager:
+    def get_all(self):
+        conn = get_connection()
+        cur = conn.cursor()
+        cur.execute("SELECT id, name, price, quantity, expiry_date FROM medicines")
+        rows = cur.fetchall()
+        conn.close()
+        return [Medicine(*row) for row in rows]
+
+
+    def add(self, name, price, quantity, expiry):
+        conn = get_connection()
+        cur = conn.cursor()
+        cur.execute(
+            "INSERT INTO medicines (name, price, quantity, expiry_date) VALUES (?, ?, ?, ?)",
+            (name, price, quantity, expiry)
+        )
+        conn.commit()
+        conn.close()
+
+manager = MedicineManager()
 
 #ADD Medicine Function 
 def add_medicine():
@@ -105,34 +127,21 @@ def add_medicine():
         print("Wrong date format. Use YYYY-MM-DD, like 2027-05-30.")
         return
 
-    conn = get_connection()
-    cur = conn.cursor()
-    cur.execute(
-        "INSERT INTO medicines (name, price, quantity, expiry_date) VALUES (?, ?, ?, ?)",
-        (name, price, quantity, expiry)
-    )
-    conn.commit()
-    conn.close()
+    manager.add(name, price, quantity, expiry)
     print("Medicine added!")
 
 #View Medicines :
 
 def view_medicines():
-    
-    conn = get_connection()
-    cur = conn.cursor()
-    cur.execute("SELECT id, name, price, quantity, expiry_date FROM medicines")
-    rows = cur.fetchall()
-    conn.close()
+    medicines = manager.get_all()
 
-    if not rows:
+    if not medicines:
         print("No medicines found.")
         return
 
     print("\nID | Name | Price | Qty | Expiry")
-    
-    for row in rows:
-        medicine = Medicine(*row)
+
+    for medicine in medicines:
         print(medicine)
 
 def update_medicine():
